@@ -33,7 +33,7 @@ local Config = {
 		BaseHealth = 60,
 		HealthPerWave = 12,
 		BaseSpeed = 10,
-		SpeedPerWave = 0.35,
+		SpeedPerWave = 0.2, -- accélération par vague (0,35 avant le test du 21/11)
 		MaxSpeed = 14,
 		Damage = 8,
 		AttackRange = 5,
@@ -48,7 +48,7 @@ local Config = {
 		CountPerWave = 2, -- zombies supplémentaires par vague
 		TeamScaling = 0.6, -- +60 % de zombies par joueur supplémentaire
 		MaxAlive = 25, -- plafond de zombies simultanés (performances)
-		SpawnInterval = 0.7,
+		SpawnInterval = 1.3, -- secondes entre deux zombies (0,7 avant le test du 21/11 : ils arrivaient en paquet)
 		SpawnRadius = 80,
 	},
 

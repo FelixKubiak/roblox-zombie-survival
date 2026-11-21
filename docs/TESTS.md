@@ -55,7 +55,21 @@ Tests faits dans Studio avec 1 serveur et 2 à 5 clients (*Test → Serveur et c
 - [x] Un 5ᵉ joueur est refusé (12 novembre) : il est ajouté puis retiré aussitôt, les 4 autres restent en vie et la partie continue
 - [ ] Test avec des joueurs distants (latence réelle)
 
-## 4. Prochaines étapes
+## 4. Réglage de la difficulté (21 novembre)
+
+Pour mesurer la difficulté, j'ai fait jouer plusieurs parties solo à un joueur automatique (« bot ») : il reste sur place, tire à la cadence du pistolet, touche 75 % de ses tirs dont 15 % à la tête, et passe par le vrai canal de tir du jeu. C'est un joueur plutôt faible (il ne se déplace pas) : un joueur humain fera mieux.
+
+| Réglage testé | Vagues terminées | Mort |
+|---|---|---|
+| Valeurs d'origine | 4 (2 parties sur 2) | vague 5 |
+| Zombies moins forts (vie par vague 12 → 10, dégâts 8 → 6) | 4 | vague 5 |
+| Arrivée plus étalée (1,3 s entre zombies au lieu de 0,7 s, accélération 0,2 au lieu de 0,35 par vague) | 6 (2 parties sur 2) | vague 7 |
+
+- Baisser la vie ou les dégâts ne change rien : ce qui fait mourir, c'est l'arrivée des zombies en paquet, plus vite qu'on ne peut les tuer
+- J'ai gardé le troisième réglage (`SpawnInterval = 1.3`, `SpeedPerWave = 0.2`) : un joueur qui ne bouge pas arrive à la vague 7, et la difficulté augmente toujours à chaque vague
+- Pas encore mesuré : la difficulté à plusieurs joueurs (`TeamScaling`), qui demande de vrais joueurs
+
+## 5. Prochaines étapes
 
 - Tester `GameManager` (défaite, reconnexion) avec de faux joueurs
 - Test de charge : 25 zombies actifs et mesure de la fréquence d'images
