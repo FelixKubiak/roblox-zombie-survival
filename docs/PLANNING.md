@@ -27,7 +27,7 @@ Les assets « créés pour le projet » du cahier des charges sont donc remplac�
 
 ## Journal de bord
 
-Je n'ai pas noté mes heures au jour le jour au début. Ce journal est donc **reconstitué** : les jours sont ceux où je travaille sur le projet (mercredi, jeudi, vendredi, depuis le 9 octobre) et les durées sont des **estimations** (environ 4 h par jour). À partir de novembre, je note le temps réel à chaque séance.
+Je n'ai pas noté mes heures au jour le jour. Ce journal est donc **reconstitué** : les jours sont ceux où j'ai travaillé sur le projet (octobre : mercredi, jeudi et vendredi depuis le 9 octobre ; novembre : les 5, 6, 12, 13, 19, 20 et 27) et les durées sont des **estimations** (environ 4 h par jour). À partir de décembre, je note le temps réel à chaque séance.
 
 | Date | Travail | Temps (estimé) |
 |---|---|---|
@@ -41,5 +41,13 @@ Je n'ai pas noté mes heures au jour le jour au début. Ce journal est donc **re
 | Mer 28/10 | Installation des outils : Rojo (synchronisation avec Studio), Git et dépôt GitHub, `.gitignore` | 4 h |
 | Jeu 29/10 | Mise en place du code dans le dépôt : états du joueur, zombies, pistolet, vagues, boucle de partie, interface, 19 tests automatiques, README et documentation | 4 h |
 | Ven 30/10 | Test multijoueur à 2 clients, nouvelles captures d'écran, rédaction du rapport n°1 | 4 h |
+| Jeu 05/11 | Relecture du code des vagues et de la mort d'équipe, préparation des tests à plusieurs joueurs | 4 h |
+| Ven 06/11 | Parties d'essai : les zombies paraissent jaunes, liste des points à corriger | 4 h |
+| Jeu 12/11 | Tests à 3 et 4 joueurs, refus du 5ᵉ joueur, éclairage adouci, mise à jour de `TESTS.md` | 4 h |
+| Ven 13/11 | Préparation du joueur automatique (« bot ») pour mesurer la difficulté | 4 h |
+| Jeu 19/11 | Parties de test avec le bot, mesures avec les valeurs d'origine | 4 h |
+| Ven 20/11 | Réglage de la difficulté (`SpawnInterval`, `SpeedPerWave`), mesures notées dans `TESTS.md` | 4 h |
+| Ven 27/11 | 19 nouveaux tests automatiques (cas limites : deux joueurs à terre, dernier joueur qui part, sauveteur qui tombe), 38 tests au total, mise à jour des documents, rapport n°2 | 4 h |
 
-Total estimé : 10 jours, environ 40 h.
+Total estimé : 17 jours, environ 67 h (octobre : 10 jours, 39 h ; novembre : 7 jours, 28 h).
+

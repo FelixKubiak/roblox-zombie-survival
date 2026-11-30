@@ -28,8 +28,20 @@ On peut donc tester la logique d'équipe sans lancer plusieurs clients et sans a
 | Vague 6 contre vague 5 | Plus de zombies |
 | Même vague à 4 joueurs contre 1 | Plus de zombies |
 | 0 joueur | Jamais zéro zombie |
+| Vague 1 à 3 joueurs, puis à 4 joueurs | 9 zombies, puis 11 (valeurs mesurées en jeu) |
 
-Dernier résultat : **19 réussis, 0 échoué.**
+Cas limites ajoutés le 27 novembre :
+
+| Cas testé | Résultat attendu |
+|---|---|
+| Deux joueurs à terre en même temps | Plus personne en vie (défaite d'équipe), mais tous deux toujours « actifs » |
+| Deux joueurs à terre côte à côte | Aucun ne relève l'autre ; sans aide, les deux meurent |
+| Le dernier joueur en vie quitte la partie pendant que son coéquipier est à terre | Plus personne en vie, le joueur parti n'a plus d'état, le coéquipier ne peut pas être relevé par lui et finit par mourir |
+| Dégâts sur un joueur déjà parti | Ignorés, sans erreur |
+| Le sauveteur tombe pendant une réanimation | La réanimation n'aboutit pas et la progression retombe à zéro |
+| Joueurs à terre | Ne sont plus des cibles pour les zombies |
+
+Dernier résultat (27 novembre) : **38 réussis, 0 échoué.**
 
 ## 2. Tests en jeu (solo)
 
@@ -53,9 +65,9 @@ Tests faits dans Studio avec 1 serveur et 2 à 5 clients (*Test → Serveur et c
 - [ ] Un joueur quitte à terre puis revient : il ne doit pas réapparaître avant la fin de la partie (code relu, mais pas testable seul dans Studio : chaque client ajouté reçoit un nouveau compte, à tester avec un ami)
 - [x] Parties à 3 et 4 joueurs (12 novembre) : tous en vie au départ, état de l'équipe visible dans l'interface, 9 zombies à la vague 1 avec 3 joueurs et 11 avec 4 (4 en solo), défaite d'équipe puis nouvelle partie avec les 4 joueurs
 - [x] Un 5ᵉ joueur est refusé (12 novembre) : il est ajouté puis retiré aussitôt, les 4 autres restent en vie et la partie continue
-- [ ] Test avec des joueurs distants (latence réelle)
+- [ ] Test avec des joueurs distants (latence réelle) : pas fait, à faire avec un ami
 
-## 4. Réglage de la difficulté (21 novembre)
+## 4. Réglage de la difficulté (19 et 20 novembre)
 
 Pour mesurer la difficulté, j'ai fait jouer plusieurs parties solo à un joueur automatique (« bot ») : il reste sur place, tire à la cadence du pistolet, touche 75 % de ses tirs dont 15 % à la tête, et passe par le vrai canal de tir du jeu. C'est un joueur plutôt faible (il ne se déplace pas) : un joueur humain fera mieux.
 
@@ -71,6 +83,6 @@ Pour mesurer la difficulté, j'ai fait jouer plusieurs parties solo à un joueur
 
 ## 5. Prochaines étapes
 
-- Tester `GameManager` (défaite, reconnexion) avec de faux joueurs
+- Tester `GameManager` (défaite, reconnexion) avec de faux joueurs : le départ du dernier joueur est testé au niveau de `PlayerState`, mais pas encore la partie complète
 - Test de charge : 25 zombies actifs et mesure de la fréquence d'images
 - Un fichier de tests par nouveau module (inventaire, économie, base)
