@@ -2,6 +2,8 @@
 	WeaponClient : transforme le clic de la souris en demande de tir.
 	Le client n'envoie que la position visée ; c'est le serveur qui décide
 	si le tir est valide et quels dégâts sont infligés (voir WeaponService).
+	Il lit seulement la cadence de l'arme équipée (Config.Items) pour ne pas
+	envoyer plus de demandes que nécessaire.
 ]]
 
 local Players = game:GetService("Players")
@@ -15,10 +17,15 @@ local player = Players.LocalPlayer
 local mouse = player:GetMouse()
 local firing = false
 
-local function hasWeaponEquipped()
+-- Retourne l'arme équipée (définition dans Config.Items) ou nil
+local function getEquippedWeapon()
 	local character = player.Character
 	local tool = character and character:FindFirstChildOfClass("Tool")
-	return tool ~= nil and tool.Name == Config.Weapon.Name
+	local item = tool and Config.Items[tool:GetAttribute("ItemId") or ""]
+	if item and item.Kind == "Weapon" then
+		return item
+	end
+	return nil
 end
 
 UserInputService.InputBegan:Connect(function(input, gameProcessed)
@@ -29,11 +36,14 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 	firing = true
 	-- Tir continu tant que le bouton est maintenu
 	while UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
-		and hasWeaponEquipped()
 		and player:GetAttribute("State") == "Alive"
 	do
+		local weapon = getEquippedWeapon()
+		if not weapon then
+			break
+		end
 		fireRemote:FireServer(mouse.Hit.Position)
-		task.wait(Config.Weapon.Cooldown)
+		task.wait(weapon.Cooldown)
 	end
 	firing = false
 end)

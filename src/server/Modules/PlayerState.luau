@@ -164,7 +164,9 @@ function PlayerState.damage(player, amount)
 	if not humanoid or humanoid.Health <= 0 then
 		return
 	end
-	local newHealth = humanoid.Health - amount
+	-- Gilet pare-balles : l'attribut "Protection" (0 à 1) réduit les dégâts reçus
+	local protection = player:GetAttribute("Protection") or 0
+	local newHealth = humanoid.Health - amount * (1 - protection)
 	if newHealth <= 1 then
 		goDown(player, data, humanoid)
 	else

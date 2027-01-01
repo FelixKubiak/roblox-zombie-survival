@@ -11,8 +11,10 @@
 local Workspace = game:GetService("Workspace")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Debris = game:GetService("Debris")
+local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage:WaitForChild("Config"))
+local Sfx = require(ReplicatedStorage:WaitForChild("Sfx"))
 local PlayerState = require(script.Parent.PlayerState)
 local ZombieRig = require(script.Parent.ZombieRig)
 
@@ -44,6 +46,18 @@ function ZombieService.isZombie(model)
 	return zombies[model] ~= nil
 end
 
+-- Le cadavre s'efface en fondu avant d'être supprimé
+local function fadeOut(model)
+	if not model.Parent then
+		return
+	end
+	for _, descendant in model:GetDescendants() do
+		if descendant:IsA("BasePart") and descendant.Transparency < 1 then
+			TweenService:Create(descendant, TweenInfo.new(1.2), { Transparency = 1 }):Play()
+		end
+	end
+end
+
 local function finish(model, record)
 	if zombies[model] ~= record then
 		return
@@ -55,7 +69,11 @@ local function finish(model, record)
 			descendant.CanQuery = false -- le cadavre ne bloque plus les tirs
 		end
 	end
-	Debris:AddItem(model, 4)
+	if record.root.Parent then
+		Sfx.play("ZombieDie", record.root)
+	end
+	task.delay(2.6, fadeOut, model)
+	Debris:AddItem(model, 4.2)
 	for _, callback in killedListeners do
 		task.spawn(callback, record.attacker)
 	end
@@ -80,6 +98,7 @@ function ZombieService.spawn(wave, position)
 		humanoid = humanoid,
 		root = root,
 		nextAttack = 0,
+		nextGroan = os.clock() + math.random() * 8, -- grognement de temps en temps
 		lastPosition = position,
 		attacker = nil,
 	}
@@ -138,6 +157,11 @@ local function aiStep()
 		if root.Position.Y < -50 then
 			humanoid.Health = 0
 			continue
+		end
+
+		if now >= record.nextGroan then
+			record.nextGroan = now + 6 + math.random() * 8
+			Sfx.play("ZombieGroan", root)
 		end
 
 		local target, distance = nearestTarget(root.Position, targets)

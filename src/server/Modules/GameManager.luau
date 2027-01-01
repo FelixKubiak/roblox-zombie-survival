@@ -21,6 +21,10 @@ local PlayerState = require(script.Parent.PlayerState)
 local ZombieService = require(script.Parent.ZombieService)
 local WeaponService = require(script.Parent.WeaponService)
 local WaveManager = require(script.Parent.WaveManager)
+local Economy = require(script.Parent.Economy)
+local Inventory = require(script.Parent.Inventory)
+local Base = require(script.Parent.Base)
+local Shop = require(script.Parent.Shop)
 
 local GameManager = {}
 
@@ -42,7 +46,7 @@ local function spawnPlayer(player)
 	end
 	if player.Character then
 		PlayerState.spawned(player, player.Character)
-		WeaponService.give(player)
+		WeaponService.sync(player)
 	end
 end
 
@@ -53,8 +57,14 @@ function GameManager.beginRun(respawnAll)
 	deadThisRun = {}
 	running = true
 
+	-- Nouvelle partie : argent, ressources, inventaires et améliorations repartent de zéro
+	Economy.resetTeam()
+	Base.reset()
+
 	for _, player in Players:GetPlayers() do
 		player:SetAttribute("Kills", 0)
+		Economy.resetPlayer(player)
+		Inventory.reset(player)
 		if respawnAll then
 			task.spawn(spawnPlayer, player)
 		end
@@ -111,6 +121,8 @@ local function onPlayerAdded(player)
 		return
 	end
 	player:SetAttribute("Kills", 0)
+	Economy.resetPlayer(player)
+	Inventory.reset(player)
 	PlayerState.register(player)
 	task.spawn(spawnPlayer, player)
 
@@ -126,6 +138,7 @@ local function onPlayerRemoving(player)
 	end
 	PlayerState.unregister(player)
 	WeaponService.forget(player)
+	Shop.forget(player)
 
 	task.defer(function()
 		if #Players:GetPlayers() == 0 then

@@ -7,6 +7,15 @@
       "$className": "ReplicatedStorage",
       "Config": {
         "$path": "src/shared/Config.luau"
+      },
+      "ItemUtil": {
+        "$path": "src/shared/ItemUtil.luau"
+      },
+      "Sfx": {
+        "$path": "src/shared/Sfx.luau"
+      },
+      "Theme": {
+        "$path": "src/shared/Theme.luau"
       }
     },
 

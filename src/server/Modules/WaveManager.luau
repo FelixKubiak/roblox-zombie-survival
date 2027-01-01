@@ -24,6 +24,12 @@ local WaveManager = {}
 local token = 0
 local waveTotal = 0
 local waveKilled = 0
+local clearedListeners = {}
+
+-- callback(wave) appelé quand une vague vient d'être terminée (sert aux primes de vague)
+function WaveManager.onWaveCleared(callback)
+	table.insert(clearedListeners, callback)
+end
 
 -- Nombre de zombies d'une vague, adapté à la taille de l'équipe.
 function WaveManager.getZombieCount(wave, playerCount)
@@ -99,6 +105,9 @@ local function runLoop(myToken)
 		end
 
 		ReplicatedStorage:SetAttribute("WavesCleared", wave)
+		for _, callback in clearedListeners do
+			task.spawn(callback, wave)
+		end
 		setPhase("Intermission", Config.Waves.Intermission)
 		if not waitFor(myToken, Config.Waves.Intermission) then
 			return

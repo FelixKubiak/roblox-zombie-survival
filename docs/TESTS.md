@@ -43,6 +43,39 @@ Cas limites ajoutés le 27 novembre :
 
 Dernier résultat (27 novembre) : **38 réussis, 0 échoué.**
 
+### Économie, inventaire, boutique et base (décembre)
+
+Fichier : `src/server/Tests/EconomyTests.luau`. Lancement :
+
+```lua
+require(game.ServerScriptService.Tests.EconomyTests)()
+```
+
+Il utilise de faux joueurs et un faux stock commun, donc il ne touche pas à la vraie partie. Il vérifie surtout que le serveur **refuse** les demandes invalides.
+
+| Cas testé | Résultat attendu |
+|---|---|
+| Argent : montant négatif, décimal, NaN, infini ou texte | Refusé, argent inchangé |
+| Dépenser plus que ce qu'on a, ou un montant négatif | Refusé (pas de création d'argent) |
+| Ressource inconnue, quantité négative | Refusée |
+| Paiement avec assez d'argent mais pas assez de bois | Refusé, rien n'est débité |
+| Tirage des ressources sur un zombie | Toutes ou aucune, selon le tirage |
+| Prime de vague | Même montant pour chaque joueur |
+| Inventaire : objet inconnu, identifiant qui n'est pas du texte | Refusé |
+| Deux fois la même arme, 4ᵉ trousse de soins, inventaire plein | Refusé |
+| Gilet | Protection 0,3, remise à 0 s'il est retiré |
+| Achat sans argent, inventaire plein, joueur à terre | Refusé, argent non débité |
+| Achat valide | Objet reçu, argent débité |
+| Trousse de soins à pleine vie / blessé | Pas gaspillée / soigne sans dépasser la vie max |
+| Deux demandes d'achat trop rapprochées | La deuxième est ignorée |
+| Amélioration sans ressources, au-delà du niveau 3, inconnue | Refusée, rien n'est débité |
+| Atelier, stockage, poste de soins | Dégâts, emplacements et soin du bon niveau |
+| Poste de soins | Soigne près de la base, pas loin, pas un joueur à terre |
+| Gilet et dégâts | 50 % de protection : 20 dégâts font 10 PV |
+| Partie type : 8 kills et 2 vagues | Argent total correct, achat du pistolet-mitrailleur possible |
+
+Dernier résultat (20 décembre) : **98 réussis, 0 échoué.** Les 38 tests précédents passent toujours.
+
 ## 2. Tests en jeu (solo)
 
 Faits dans Studio avec une vraie partie :
@@ -52,6 +85,23 @@ Faits dans Studio avec une vraie partie :
 - Quand la vague est finie, la pause démarre puis la vague suivante
 - Mort du joueur : écran de défaite, puis nouvelle partie (vague 1, kills à zéro, arme redonnée)
 - Un joueur à terre ne peut plus tirer, le serveur refuse le tir
+
+Partie de décembre (20 décembre, solo, avec les vrais canaux réseau du client) :
+
+- 4 kills à la vague 1 : 4 × 10 $ + prime de vague 25 $ = 65 $, et des ressources dans le stock commun
+- Achat refusé sans assez d'argent (message « Pas assez d'argent ou de ressources »), achat accepté ensuite et argent débité
+- Demandes invalides (nombre, table, objet inconnu, amélioration inconnue) : refusées avec un message, rien ne change
+- Achats du pistolet-mitrailleur, du fusil à pompe, du gilet et du fusil de précision : les armes arrivent dans la barre d'objets, la dernière achetée est équipée, protection à 0,3 avec le gilet
+- Inventaire plein (5/5) : achat refusé sans débiter ; après l'amélioration du stockage (niveau 1), la 6ᵉ place permet l'achat
+- Améliorations de base : argent et ressources débités (stock de bois 40 → 27, métal 40 → 35, comme prévu)
+- Atelier niveau 1 : un tir de pistolet-mitrailleur fait 15,4 dégâts (14 × 1,1)
+- Trousse de soins utilisée sur un joueur blessé : consommée ; à pleine vie : refusée
+- Défaite puis nouvelle partie : argent à 0, inventaire = pistolet seul, armes retirées, protection 0, base niveau 0, ressources à 0
+- Interface (côté client) : panneau argent / ressources / inventaire et boutique créés, aucune erreur dans la console
+
+Le 21/12, après le travail sur le style (décor, zombies, armes, interface, sons), les 38 et 98 vérifications passent toujours. Le rendu a été contrôlé par captures d'écran en jeu : décor de nuit, zombies, arme en main, HUD, boutique.
+
+Pas vérifié : si les sons sont bien audibles (seulement vérifié qu'ils se chargent), l'équilibrage des prix sur plusieurs parties, et les performances avec beaucoup de zombies et d'effets.
 
 ## 3. Tests multijoueur
 
@@ -83,6 +133,9 @@ Pour mesurer la difficulté, j'ai fait jouer plusieurs parties solo à un joueur
 
 ## 5. Prochaines étapes
 
+- Regarder l'interface de la boutique (touche B) avec une capture d'écran et l'ajuster si besoin
+- Les deux tests restants du mois de novembre, avec un ami (revenir après être tombé, joueurs distants)
+- Mesurer le prix des objets et des améliorations sur plusieurs parties (équilibrage)
 - Tester `GameManager` (défaite, reconnexion) avec de faux joueurs : le départ du dernier joueur est testé au niveau de `PlayerState`, mais pas encore la partie complète
 - Test de charge : 25 zombies actifs et mesure de la fréquence d'images
 - Un fichier de tests par nouveau module (inventaire, économie, base)

@@ -51,3 +51,15 @@ Je n'ai pas noté mes heures au jour le jour. Ce journal est donc **reconstitué
 
 Total estimé : 17 jours, environ 67 h (octobre : 10 jours, 39 h ; novembre : 7 jours, 28 h).
 
+
+### Décembre : inventaire, achats, ressources et premières améliorations de base
+
+Objectif du mois : une progression complète pendant une session (argent et ressources gagnés, achats, base améliorée, tout remis à zéro à la fin).
+
+Fait : argent et ressources, inventaire à capacité limitée, boutique, 4 armes, trousse de soins et gilet, 3 améliorations de base à 3 niveaux, interface (touche B), 98 vérifications automatiques (toutes réussies, comme les 38 précédentes) et une partie de test en solo.
+
+Pas fait : les deux tests multijoueur de novembre avec un ami, l'équilibrage des prix sur plusieurs parties, et les barricades et défenses (elles demandent la vraie carte).
+
+Style visuel (21/12) : décor post-apocalyptique de nuit, zombies variés, armes détaillées, effets (flash, sang, étincelles), sons, interface refaite. Aucun changement de gameplay.
+
+Jours et durées de décembre : à compléter.
